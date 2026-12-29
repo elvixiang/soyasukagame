@@ -1,0 +1,19 @@
+{
+  "name": "soya-suka-game",
+  "version": "0.5.0",
+  "description": "SOYA SUKA 3D Store Simulator",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/sim.test.mjs && node test/api.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.172.0"
+  },
+  "private": true
+}

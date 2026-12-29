@@ -1,0 +1,69 @@
+{
+ "source": "SS RECIPE > RECAP (kolom Selling Price, sudah termasuk PB1 10%) dan COGS CALC untuk isi set. Diambil 29 Des 2026. \"esb\" = nama menu di POS ESB, dipakai di layar kasir dan ucapan pelanggan.",
+ "sets": [
+  { "id": "harmony", "name": "Soya Suka Harmony Bowl", "esb": "SOYA SUKA HARMONY BOWL", "price": 42000, "base": "soypudding", "toppings": [ "trio", "pandan", "taro", "popping" ], "syrup": "osmanthus_s" },
+  { "id": "midnight", "name": "Midnight Treasure Bowl", "esb": "MIDNIGHT TREASURE BOWL", "price": 42000, "base": "grassjelly", "toppings": [ "trio", "mochi", "mung", "brownjelly" ], "syrup": "osmanthus_s" },
+  { "id": "moonlight", "name": "Special Moonlight Bowl", "esb": "SPECIAL MOONLIGHT BOWL", "price": 44000, "base": "soypudding", "toppings": [ "trio", "chocotang", "taro" ], "syrup": "osmanthus_s" }
+ ],
+ "setOnly": [
+  { "id": "chocotang", "name": "Choco Tangyuan", "esb": "CHOCO TANGYUAN", "price": 8000, "color": "#efe4d6" }
+ ],
+ "bases": [
+  { "id": "soypudding", "name": "Soy Pudding", "esb": "SOYA SILK", "price": 12000 },
+  { "id": "grassjelly", "name": "Grass Jelly", "esb": "MIDNIGHT JELLY", "price": 12000 }
+ ],
+ "toppings": [
+  { "id": "trio", "name": "SOYA SUKA TRIO", "esb": "SOYA SUKA TRIO", "price": 8000, "color": "#6b3b78" },
+  { "id": "mochi", "name": "Mochi", "esb": "CHEWY MOCHI SNOW", "price": 8000, "color": "#f4f1ea" },
+  { "id": "pandan", "name": "Green Pandan Ribbon", "esb": "GREEN PANDAN RIBBONS", "price": 8000, "color": "#5fa52a" },
+  { "id": "popping", "name": "Popping Boba", "esb": "CRYSTAL POPPING BOBA", "price": 8000, "color": "#e9e8d8" },
+  { "id": "brownjelly", "name": "Brown Sugar Jelly", "esb": "AMBER SUGAR JELLY", "price": 8000, "color": "#4a2410" },
+  { "id": "osmanthus", "name": "Osmanthus Jelly", "esb": "GOLDEN OSMANTHUS JELLY", "price": 8000, "color": "#d99a2b" },
+  { "id": "coconut", "name": "Coconut Jelly", "esb": "COCONUT CLOUD JELLY", "price": 8000, "color": "#f5f8f8" },
+  { "id": "konjac", "name": "Konjac Jelly", "esb": "KONJAC JELLY", "price": 8000, "color": "#dfe6e2" },
+  { "id": "mung", "name": "Mungbean Paste", "esb": "GOLDEN MUNG PASTE", "price": 8000, "color": "#e6cf62" },
+  { "id": "redbean", "name": "Red Bean Purple Rice Paste", "esb": "RED BEAN PURPLE RICE PASTE", "price": 8000, "color": "#4b1d2c" },
+  { "id": "taro", "name": "Taro Paste", "esb": "PURPLE TARO PASTE", "price": 8000, "color": "#b3a0b4" },
+  { "id": "sesame", "name": "Black Sesame Ribbon", "esb": "BLACK SESAME RIBBONS", "price": 8000, "color": "#3c3c3e" }
+ ],
+ "syrups": [
+  { "id": "brown_s", "name": "Brown Sugar Syrup", "esb": "BROWN SUGAR SYRUP", "price": 0, "color": "#5a2a10", "note": "RECAP tidak punya harga jual, sementara dihitung 0" },
+  { "id": "osmanthus_s", "name": "Osmanthus Syrup", "esb": "OSMANTHUS SYRUP", "price": 3000, "color": "#d39a35" },
+  { "id": "ginger_s", "name": "Ginger Syrup", "esb": "GINGER SYRUP", "price": 3000, "color": "#a8621f" },
+  { "id": "coconut_s", "name": "Coconut Syrup", "esb": "COCONUT SYRUP", "price": 3000, "color": "#efe6d2" }
+ ],
+ "drinks": [
+  { "id": "original", "name": "Original Soymilk Drink", "esb": "CREAMY SOY SIGNATURE", "price": 25000, "color": "#ead9b8" },
+  { "id": "choco", "name": "Choco Soymilk", "esb": "COCOA SILK", "price": 30000, "color": "#7a4a35" },
+  { "id": "latte", "name": "Soymilk Latte", "esb": "SOYA CLOUD LATTE", "price": 32000, "color": "#9a6238" },
+  { "id": "matcha", "name": "Matcha Soymilk", "esb": "MATCHA SILK", "price": 32000, "color": "#6f9a35" },
+  { "id": "sesamemilk", "name": "Black Sesame Soymilk", "esb": "BLACK SESAME SOY MILK", "price": 34000, "color": "#8d8b86" },
+  { "id": "tarocloud", "name": "Taro Cloud", "esb": "TARO CLOUD", "price": 34000, "color": "#a58ba8" },
+  { "id": "redbeanvelvet", "name": "Red Bean Rice Velvet", "esb": "RED BEAN RICE VELVET", "price": 34000, "color": "#5b2c3c" }
+ ],
+ "desserts": [
+  { "id": "cheesecake", "name": "Tofu Cheesecake", "esb": "TOFU CLOUD CHEESECAKE", "price": 45000, "color": "#6d3a22" },
+  { "id": "daifuku", "name": "Soya Suka Daifuku", "esb": "SIGNATURE SOYA SUKA DAIFUKU", "price": 42000, "color": "#f3ead2" },
+  { "id": "taropillow", "name": "Soya Suka Taro Pillows", "esb": "SOYA SUKA TARO PILLOWS", "price": 35000, "color": "#a98fa9" },
+  { "id": "mungpillow", "name": "Golden Mung Pillows", "esb": "GOLDEN MUNG PILLOWS", "price": 35000, "color": "#b79a3a" },
+  { "id": "redbeanpillow", "name": "Red Bean Purple Rice Pillows", "esb": "RED BEAN PURPLE RICE PILLOWS", "price": 35000, "color": "#5b2c3c" },
+  { "id": "peanutbites", "name": "Golden Peanut Mochi Bites", "esb": "GOLDEN PEANUT MOCHI BITES", "price": 30000, "color": "#c98f45" }
+ ],
+ "diy": {
+  "minToppings": 2,
+  "maxToppings": 5
+ },
+ "drinkOptions": {
+  "sugar": [
+   "100% SUGAR",
+   "50% SUGAR",
+   "0% SUGAR"
+  ],
+  "ice": [
+   "100% ICE",
+   "50% ICE",
+   "0% ICE",
+   "HOT"
+  ]
+ }
+}

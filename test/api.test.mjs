@@ -1,0 +1,11 @@
+import assert from 'node:assert'; import { table, key, gas, web } from './server.mjs';
+const U = 'http://localhost:4173/api/leaderboard', post = async (e, h = {}) => { const r = await fetch(U, { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify(e) }); return [r.status, await r.json()]; }, E = (o) => ({ id: Math.random().toString(36), name: 'Ani', day: 'weekday', role: 'bar', score: 800, revenue: 900000, tx: 11, sat: 95, crew: 'Soka Guy', version: '0.5.0', ...o });
+let [c, j] = await post(E()); assert.equal(c, 200); assert.equal(j.rank, 1);
+[c, j] = await post(E({ name: 'Budi', score: 900 })); assert.equal(j.rank, 1); [c, j] = await post(E({ name: 'ani', score: 700 })); assert.equal(j.rank, 2); assert.equal(j.best, 800); assert.equal(j.players, 2);
+const same = E({ name: 'Cici', id: 'dobel' }); await post(same); await post(same); assert.equal(table.SCORES.filter((r) => r[10] === 'dobel').length, 1);
+[c, j] = await post(E({ name: '=1+1', role: 'cashier' })); assert.equal(j.boards.weekday.cashier[0].name, '=1+1'); assert.equal(j.boards.weekday.sendoff.length, 0); assert.equal(j.boards.weekend.bar.length, 0);
+for (const bad of [{ name: '' }, { score: 1001 }, { score: '900' }, { score: NaN }, { day: 'x' }, { role: '__proto__' }, { revenue: -1 }, { id: '' }]) assert.equal((await post(E(bad)))[0], 400, JSON.stringify(bad));
+assert.equal((await post(E(), { origin: 'https://lain.com' }))[0], 403); const g = await (await fetch(U)).json(); assert.equal(g.boards.weekday.bar[0].name, 'Budi'); assert(!JSON.stringify(g).includes(key));
+const raw = await (await fetch('http://localhost:4174', { method: 'POST', body: JSON.stringify({ action: 'top', key: 'salah' }) })).json(); assert.equal(raw.ok, false);
+for (let i = 0; i < 14; i++) await post(E({ name: 'P' + i, score: 100 + i })); assert.equal((await (await fetch(U)).json()).boards.weekday.bar.length, 10);
+gas.down = true; assert.equal((await post(E()))[0], 502); console.log('Leaderboard API lolos,', table.SCORES.length - 1, 'baris'); web.close(); gas.close();

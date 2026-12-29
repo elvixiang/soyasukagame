@@ -1,0 +1,55 @@
+{
+ "version": "0.5.0",
+ "paymentMethods": ["QRIS", "Debit"],
+  "crew": { "sokaGuy": "Soka Guy", "soyaGirl": "Soya Girl" },
+  "voice": { "rate": 1 },
+  "_voice": "rate 1 = kecepatan bicara normal",
+  "npc": { "cashierBase": 5, "cashierPerItem": 3.5, "cashierMistakeRate": 0.05, "cashierUpsellRate": 0.35 },
+  "bar": { "helpAfter": 18, "helpBacklog": 3, "fillTarget": 0.8, "fillBand": 0.08, "fillSeconds": 1.5, "holdSeconds": 1.0, "shake": [5, 10], "hintAfter": 4 },
+  "sendoff": { "npcMistakeRate": 0.2, "quickSeconds": 9 },
+  "score": {
+    "cashier": { "satisfaction": 0.4, "revenue": 0.35, "accuracy": 0.15, "transactions": 0.1 },
+    "bar": { "quality": 0.3, "accuracy": 0.3, "satisfaction": 0.2, "share": 0.2 },
+    "sendoff": { "check": 0.4, "speed": 0.25, "satisfaction": 0.35 }
+  },
+  "open": 600,
+  "close": 1320,
+  "lastOrder": 1290,
+  "gameScale": 0.09,
+  "_gameScale": "Satu ronde memadatkan toko asli. Target harian asli dikali angka ini.",
+  "days": {
+    "weekday": { "label": "Weekday", "realTargetRevenue": 10000000, "targetTransactions": 12, "seconds": 420, "customers": 11, "items": [[1, 0.38], [2, 0.5], [3, 0.12]], "prepStaff": 2,
+      "traffic": [[600, 0.4], [720, 1.0], [840, 0.8], [960, 0.6], [1080, 1.3], [1200, 1.2], [1290, 0.4]] },
+    "weekend": { "label": "Weekend", "realTargetRevenue": 20000000, "targetTransactions": 17, "seconds": 480, "customers": 19, "items": [[2, 0.62], [3, 0.33], [4, 0.05]], "prepStaff": 3,
+      "traffic": [[600, 0.6], [720, 1.3], [840, 1.4], [960, 1.1], [1080, 1.5], [1200, 1.4], [1290, 0.5]] }
+  },
+  "_traffic": "SEMENTARA: bentuk kurva jam ramai belum dari data transaksi per jam.",
+  "prepSeconds": { "bowl": 7, "diy": 8, "drink": 7, "dessert": 3.5 },
+  "checkSeconds": 2,
+  "npcMistakeRate": 0.06,
+  "sendOffCatchRate": 0.8,
+  "takeawayRate": 0.35,
+  "upsellAcceptRate": 0.5,
+  "patience": { "queueSeconds": 70, "waitSeconds": 85 },
+  "speechSeconds": { "base": 6, "perItem": 4 },
+  "eatSeconds": [22, 38],
+  "satisfactionWeights": { "wait": 0.35, "accuracy": 0.3, "quality": 0.15, "service": 0.2 },
+  "complaintBelow": 60,
+  "bowlMix": { "harmony": 0.48, "midnight": 0.13, "moonlight": 0.07, "diy": 0.32 },
+  "_bowlMix": "Harmony, Midnight, dan DIY dari penjualan asli. Moonlight masih perkiraan.",
+  "categoryMix": { "bowl": 0.52, "drink": 0.28, "dessert": 0.2 },
+  "drinkMix": { "sugar": [["100% SUGAR", 0.65], ["50% SUGAR", 0.25], ["0% SUGAR", 0.1]], "ice": [["100% ICE", 0.72], ["50% ICE", 0.12], ["0% ICE", 0.08], ["HOT", 0.08]] },
+  "sm": { "callSeconds": 3, "solveSeconds": 3.5, "solvedBonus": 25, "unsolvedPenalty": 15 },
+  "greeter": {
+    "matchRate": 0.8, "missRate": 0.25, "hurryRate": 0.15, "talkSeconds": 7, "reach": 3.4,
+    "pitches": [
+      { "id": "sample", "label": "Tawarkan sampel", "say": "Mau coba sampelnya dulu, Kak?" },
+      { "id": "intro", "label": "Kenalkan SOYA SUKA", "say": "Kami dessert soya handmade dan low sugar, Kak." },
+      { "id": "best", "label": "Sebut best seller", "say": "Best seller kami SOYA SUKA HARMONY BOWL, Kak." }
+    ],
+    "needs": [
+      { "think": "Ini jual apa ya?", "pitch": "intro" }, { "think": "Belum pernah coba...", "pitch": "sample" }, { "think": "Cari dessert yang enak apa ya", "pitch": "best" },
+      { "think": "Nggak mau yang terlalu manis", "pitch": "intro" }, { "think": "Enak nggak ya?", "pitch": "sample" }, { "think": "Bingung pilih menu", "pitch": "best" }, { "think": "Buru-buru nih", "pitch": null }
+    ]
+  }
+}
