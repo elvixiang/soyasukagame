@@ -12,6 +12,7 @@ import { UI } from './ui/ui.js';
 import { board } from './ui/board.js';
 import { voice } from './audio/voice.js';
 import { settings } from './ui/settings.js';
+import { onLayout, size } from './ui/layout.js';
 import mascotUrl from './assets/mascot.png';
 import wordUrl from './assets/wordmark.png';
 import posterUrl from './assets/poster-bxc.jpg';
@@ -162,8 +163,7 @@ boot.querySelector('span').textContent = tr('Menyiapkan toko');
     throw e;
   }
   game.view = view;
-  const rs = () => view.resize(innerWidth, innerHeight);
-  rs();
+  view.resize(size().w, size().h);
   applyQuality();
   progress(0.35);
   await breathe();
@@ -181,7 +181,13 @@ boot.querySelector('span').textContent = tr('Menyiapkan toko');
   } catch {}
   ui = new UI({ menu, cfg, view, game, settings, mascotUrl, wordUrl, rp, clock });
   game.ui = ui;
-  addEventListener('resize', rs);
+  let drawn = '';
+  onLayout((w, h) => {
+    if (drawn === `${w}x${h}`) return;
+    drawn = `${w}x${h}`;
+    view.resize(w, h);
+    view.render();
+  });
   progress(1);
   view.render();
   boot.classList.add('off');

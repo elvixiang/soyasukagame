@@ -1,5 +1,5 @@
 {
- "version": "0.8.0",
+ "version": "0.9.0",
  "paymentMethods": ["QRIS", "Debit"],
   "crew": { "sokaGuy": "Soka Guy", "soyaGirl": "Soya Girl" },
   "voice": { "rate": 1 },

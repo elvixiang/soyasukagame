@@ -41,6 +41,12 @@ const EN = {
   'Kalau terasa patah-patah, pilih yang lebih ringan.': 'If it stutters, pick a lighter one.',
   Lainnya: 'Other',
   'Layar penuh': 'Full screen',
+  'Main landscape': 'Play in landscape',
+  'Di HP, game ini landscape': 'On phones, this game plays in landscape',
+  'Layarnya miring sendiri, tinggal putar HP kamu.': 'The screen turns by itself. Just turn your phone.',
+  'Setelah ditekan, putar HP kamu ke kiri.': 'After tapping, turn your phone to the left.',
+  'Mau tanpa bar browser? Tambahkan game ini ke layar utama lewat menu Bagikan, lalu buka dari sana.':
+    'Want to hide the browser bar? Add this game to your home screen from the Share menu, then open it from there.',
   'Tampilkan panduan lagi': 'Show the guide again',
   'Panduan akan muncul lagi': 'The guide will show again',
   // Panduan
@@ -188,6 +194,7 @@ const EN = {
   'Mode transaksi belum dipilih': 'No order mode selected',
   'Belum ada pesanan': 'No items yet',
   'Hapus {0}': 'Remove {0}',
+  'Hapus nama': 'Clear name',
   'Bayar |': 'Pay |',
   'Pembayaran | {0}': 'Payment | {0}',
   'Sambut pelanggan': 'Greet customer',

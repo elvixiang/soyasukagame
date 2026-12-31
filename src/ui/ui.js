@@ -6,6 +6,7 @@ import { board } from './board.js';
 import { Work } from './work.js';
 import { esc, h, no3, put, wide } from './dom.js';
 import { icon } from './icons.js';
+import { goWide, isFull, isPhone, onLayout, safe, size, stacked } from './layout.js';
 import { Guide } from './guide.js';
 import { openTitle } from './title.js';
 import { openPause, openSettings } from './panels.js';
@@ -14,7 +15,7 @@ import { STATIONS, STATION_SETS } from '../data/recipes.js';
 import { makeSpeech, CREW } from '../data/speech.js';
 import { rng } from '../sim/sim.js';
 
-const small = () => innerWidth <= 820;
+const small = () => stacked();
 const POST = { cashier: 'kasir', bar: 'bar', sendoff: 'send off' };
 
 export class UI {
@@ -36,6 +37,12 @@ export class UI {
     document.addEventListener('visibilitychange', () => {
       sound.sleep(document.hidden);
       if (document.hidden && this.sim && !this.sim.done) this.pause(true);
+    });
+    // Di HP, keluar dari layar penuh (misalnya tombol kembali tertekan) juga menjeda. Tombol Lanjut membuatnya penuh lagi
+    let full = false;
+    document.addEventListener('fullscreenchange', () => {
+      if (full && !isFull() && isPhone() && this.sim && !this.sim.done) this.pause(true);
+      full = isFull();
     });
   }
   $(s) {
@@ -66,7 +73,7 @@ export class UI {
     this.el.ht = `
     <div id="hud" hidden><div><div class="clock"></div><small class="dy"></small></div><div class="rev"><small class="tg"></small><b class="rv"></b><div class="bar"><i></i></div></div><div><small>Transaksi</small><b class="tx"></b></div><div><small>Kepuasan</small><b class="sf"></b></div><div class="hidem"><small>Antre</small><b class="qu"></b></div><div class="stk" hidden>${icon('heart')}<b></b></div><div class="day" aria-hidden="true"><i></i></div></div>
     <div id="kds" hidden></div>
-    <div id="ctl" hidden>${ctl('pause', 'pause', 'Jeda')}<button data-a="speed" class="icb" aria-label="Kecepatan"><b>1x</b></button>${ctl('view', 'view', 'Lihat dari depan')}${ctl('cam', 'reset', 'Kembalikan kamera')}${ctl('snd', 'sound', 'Suara')}${ctl('set', 'gear', 'Pengaturan')}</div>
+    <div id="ctl" hidden>${ctl('pause', 'pause', 'Jeda')}<button data-a="speed" class="icb" aria-label="Kecepatan"><b>1x</b></button>${ctl('view', 'view', 'Lihat dari depan')}${ctl('cam', 'reset', 'Kembalikan kamera')}${ctl('snd', 'sound', 'Suara')}${ctl('full', 'full', 'Layar penuh')}${ctl('set', 'gear', 'Pengaturan')}</div>
     <div id="cap" hidden><b></b><p></p></div><div id="help"></div><aside id="work" aria-label="Panel kerja" hidden></aside>
     <div id="alert" role="alertdialog" aria-label="Pelanggan komplain" hidden><div><b></b><span></span></div><button class="btn">Panggil SM</button><i></i></div>
     <div id="pitch" hidden><p></p><div></div></div>
@@ -110,6 +117,7 @@ export class UI {
         if (!sound.toggle()) voice.stop();
         this.#snd();
       },
+      full: goWide,
       set: () => {
         this.pause(true);
         openSettings(this);
@@ -233,13 +241,13 @@ export class UI {
   // Bagian layar yang tertutup panel, supaya kamera menggeser tokonya ke bagian yang kosong
   panelInset() {
     const t = this.$('#title .panel');
-    if (t) return small() ? { x: 0, y: innerHeight * 0.52 } : { x: -t.offsetWidth, y: 0 };
+    if (t) return small() ? { x: 0, y: (size().h - t.offsetTop) * 0.87 } : { x: -t.offsetWidth, y: 0 };
     const g = this.$('#pitch');
     if (g && !g.hidden) return { x: 0, y: g.offsetHeight + 40 };
-    if (this.work?.open) return small() ? { x: 0, y: innerHeight * 0.56 } : { x: this.work.el.offsetWidth + 14, y: 0 };
+    if (this.work?.open) return small() ? { x: 0, y: size().h * 0.56 } : { x: this.work.el.offsetWidth + 14 + safe.r, y: 0 };
     const p = this.q.pos;
     if (!p.classList.contains('open')) return { x: 0, y: 0 };
-    return small() ? { x: 0, y: innerHeight * 0.63 } : { x: p.offsetWidth + 14, y: 0 };
+    return small() ? { x: 0, y: p.offsetHeight } : { x: p.offsetWidth + 14 + safe.r, y: 0 };
   }
   targetOf(mall, day) {
     return { ...this.cfg.days[day], ...this.cfg.malls?.[mall]?.[day] }.target;
@@ -835,9 +843,12 @@ export class UI {
     }
     const seen = new Set(),
       sm = small(),
-      W = innerWidth,
-      H = innerHeight,
-      inset = this.panelInset().x,
+      { w: W, h: H } = size(),
+      low = H <= 520 && !sm,
+      // Di HP, tombol di atas kepala pelanggan tidak boleh tertutup kolom tiket di kiri
+      side = low && !s.serving && !this.work.open && !this.q.kds.hidden && this.q.kds.childElementCount ? 204 : 0,
+      panel = this.panelInset(),
+      inset = panel.x,
       now = performance.now();
     // Lebar kolom yang tidak tertutup panel, dipakai balon ucapan
     const free = sm ? W : W - inset;
@@ -856,9 +867,18 @@ export class UI {
       }
       const say = cls.startsWith('say'),
         btn = cls.startsWith('greet'),
-        py = say ? (sm ? H * 0.37 - 10 : Math.max(e.hh + 104, qy)) : qy,
+        py = say
+          ? sm
+            ? H - (panel.y || H * 0.63) - 10
+            : Math.max(e.hh + (low ? 68 : 104), low ? Math.min(H - 8, qy) : qy)
+          : btn && low
+            ? Math.min(H - 8, Math.max(e.hh + 66, qy))
+            : qy,
         hw = e.w / 2 + 8,
-        px = btn || say || cls.startsWith('bub') ? Math.min((btn || sm ? W : W - inset) - hw, Math.max(hw, qx)) : qx,
+        px =
+          btn || say || cls.startsWith('bub')
+            ? Math.min((btn || sm ? W - safe.r : W - inset) - hw, Math.max(hw + safe.l + (btn ? side : 0), qx))
+            : qx,
         t = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`;
       if (e.t !== t) {
         e.t = t;
@@ -955,7 +975,7 @@ export class UI {
     }
     // Label alat di dunia 3D saat meracik
     const mk = s.make;
-    if (mk && mk.phase === 'choose' && !sm) {
+    if (mk && mk.phase === 'choose' && !sm && !low) {
       const kind = mk.k.it.kind === 'drink' ? 'drink' : mk.k.it.kind === 'dessert' ? 'dessert' : 'bowl',
         hint = s.sec - mk.since > this.cfg.bar.hintAfter;
       for (const id of STATION_SETS[kind]) {

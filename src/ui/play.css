@@ -11,6 +11,27 @@
   --red: #a8432f;
   --redL: #f6e0d8;
   --r: 14px;
+  /* Ukuran layar dan bagian yang tertutup kamera depan. layout.js menggantinya saat isi layar diputar di HP */
+  --vw: 1vw;
+  --vh: 1vh;
+  --st: env(safe-area-inset-top, 0px);
+  --sr: env(safe-area-inset-right, 0px);
+  --sb: env(safe-area-inset-bottom, 0px);
+  --sl: env(safe-area-inset-left, 0px);
+  --aw: calc(var(--vw) * 100 - var(--sl) - var(--sr));
+}
+
+body.rot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  transform: translateX(calc(var(--vh) * 100)) rotate(90deg);
+  --st: env(safe-area-inset-right, 0px);
+  --sr: env(safe-area-inset-bottom, 0px);
+  --sb: env(safe-area-inset-left, 0px);
+  --sl: env(safe-area-inset-top, 0px);
+  --aw: calc(var(--vw) * 100 - var(--sl) - var(--sr));
 }
 
 * {
@@ -22,6 +43,10 @@ html,
 body {
   height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   background: #e8dac2;
   color: var(--ink);
   font:
@@ -43,6 +68,12 @@ button {
 button:disabled {
   cursor: not-allowed;
   opacity: 0.45;
+}
+
+/* Safari ikut mengunci kolom isian kalau pilih-teks dimatikan di seluruh halaman, jadi di sini harus dinyalakan lagi */
+input {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 :focus-visible {
@@ -168,7 +199,7 @@ button:disabled {
   width: 236px;
   display: grid;
   gap: 8px;
-  max-height: calc(100vh - 230px);
+  max-height: calc(calc(var(--vh) * 100) - 230px);
   overflow: hidden;
 }
 
@@ -273,7 +304,7 @@ button:disabled {
   right: 12px;
   top: 12px;
   bottom: 12px;
-  width: min(66vw, 940px);
+  width: min(calc(var(--vw) * 66), 940px);
   background: #ecedf1;
   border: 10px solid #17181b;
   border-radius: 26px;
@@ -329,7 +360,7 @@ button:disabled {
 }
 
 #pos header em:before {
-  content: "";
+  content: '';
   position: absolute;
   left: 11px;
   top: 50%;
@@ -407,20 +438,18 @@ button:disabled {
   border-color: #c9e6f8;
 }
 
+/* Terisi sendiri dari nama pelanggan, jadi tampilannya sengaja bukan kolom isian */
 .info {
-  border: 1.5px solid #b9c0d4;
+  background: #eef1f8;
   border-radius: 8px;
-  padding: 9px 12px;
-  position: relative;
+  padding: 4px 12px;
+  line-height: 1.3;
+  align-content: center;
 }
 
 .info small {
-  position: absolute;
-  top: -8px;
-  left: 10px;
-  background: #fff;
-  padding: 0 5px;
-  font-size: 11.5px;
+  display: block;
+  font-size: 11px;
   color: var(--g);
 }
 
@@ -546,7 +575,7 @@ button:disabled {
 
 .bill li {
   display: grid;
-  grid-template-columns: 24px 1fr 24px;
+  grid-template-columns: 24px minmax(0, 1fr) 24px;
   gap: 8px;
   padding: 6px 0;
 }
@@ -629,6 +658,7 @@ button:disabled {
 
 .tot * {
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .tot:hover:not(:disabled) {
@@ -798,7 +828,7 @@ button:disabled {
   background: var(--paper);
   border-radius: 15px;
   padding: 12px 16px;
-  width: min(300px, calc(var(--free, 100vw) - 22px));
+  width: min(300px, calc(var(--free, calc(var(--vw) * 100)) - 22px));
   white-space: normal;
   box-shadow: 0 10px 30px #3e342a45;
   font-size: 14.5px;
@@ -849,7 +879,7 @@ button:disabled {
   background: var(--paper);
   border-radius: 15px;
   padding: 11px 18px;
-  width: min(560px, 92vw);
+  width: min(560px, calc(var(--vw) * 92));
   box-shadow: 0 12px 36px #3e342a45;
   font-size: 15px;
   line-height: 1.42;
@@ -857,8 +887,8 @@ button:disabled {
 }
 
 body.working #cap {
-  left: calc((100vw - min(396px, 36vw)) / 2);
-  width: min(520px, 52vw);
+  left: calc((calc(var(--vw) * 100) - min(396px, calc(var(--vw) * 36))) / 2);
+  width: min(520px, calc(var(--vw) * 52));
   bottom: 78px;
 }
 
@@ -902,7 +932,7 @@ body.working #cap {
   right: 12px;
   top: 12px;
   bottom: 12px;
-  width: min(396px, 36vw);
+  width: min(396px, calc(var(--vw) * 36));
   background: var(--paper);
   border-radius: 20px;
   box-shadow: 0 16px 50px #3e342a3d;
@@ -1012,7 +1042,7 @@ body.working #cap {
 }
 
 #work li.ok:before {
-  content: "✓";
+  content: '✓';
   background: var(--sage);
   color: #fff;
 }
@@ -1290,7 +1320,7 @@ body.working #help {
 
 body.working #toast {
   left: 268px;
-  max-width: calc(var(--free, 100vw) - 290px);
+  max-width: calc(var(--free, calc(var(--vw) * 100)) - 290px);
   transform: translate(0, -12px);
 }
 body.working #toast.on {
@@ -1347,7 +1377,7 @@ body.working #toast.on {
   background: var(--paper);
   border-radius: 17px;
   padding: 15px 17px;
-  width: min(720px, 94vw);
+  width: min(720px, calc(var(--vw) * 94));
   box-shadow: 0 14px 44px #3e342a4d;
 }
 
@@ -1395,7 +1425,7 @@ body.working #toast.on {
   opacity: 0;
   transition: 0.25s;
   pointer-events: none;
-  max-width: 80vw;
+  max-width: calc(var(--vw) * 80);
 }
 
 #toast.on {
@@ -1412,8 +1442,8 @@ body.serving #kds {
 }
 
 body.serving #toast {
-  left: 16vw;
-  max-width: 29vw;
+  left: calc(var(--vw) * 16);
+  max-width: calc(var(--vw) * 29);
   top: auto;
   bottom: 80px;
   transform: translate(-50%, 12px);
@@ -1428,7 +1458,7 @@ body.serving #alert {
   top: auto;
   bottom: 76px;
   transform: none;
-  width: min(31vw, 460px);
+  width: min(calc(var(--vw) * 31), 460px);
   justify-content: space-between;
 }
 
@@ -1444,11 +1474,11 @@ body.serving #alert {
   }
 
   #pos {
-    width: 70vw;
+    width: calc(var(--vw) * 70);
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 820px) and (min-height: 521px), (max-width: 479px) {
   #toast {
     left: 50%;
     top: auto;
@@ -1486,11 +1516,11 @@ body.serving #alert {
     right: 0;
     bottom: 0;
     top: auto;
-    height: 63vh;
+    height: calc(var(--vh) * 63);
     border-width: 0;
     border-radius: 18px 18px 0 0;
     transform: translateY(105%);
-    grid-template: 46px 1fr minmax(0, 38%) / 1fr;
+    grid-template: 46px 1fr minmax(0, 45%) / 1fr;
   }
 
   #pos header {
@@ -1508,12 +1538,26 @@ body.serving #alert {
 
   #pos .side {
     padding: 7px;
-    grid-template-rows: 1fr auto;
   }
 
-  .acts,
-  .bill h4 {
+  .bill h4,
+  .crumb {
     display: none;
+  }
+
+  .pick .crumb {
+    display: block;
+  }
+
+  #pos .acts {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .acts button {
+    background: #fff;
+    padding: 8px 6px;
   }
 
   .bill {
@@ -1573,7 +1617,7 @@ body.serving #alert {
   }
 
   body.serving #toast {
-    max-width: 90vw;
+    max-width: calc(var(--vw) * 90);
     bottom: auto;
   }
 
@@ -1583,14 +1627,14 @@ body.serving #alert {
     top: 78px;
     bottom: auto;
     transform: translateX(-50%);
-    width: 94vw;
+    width: calc(var(--vw) * 94);
     gap: 10px;
     justify-content: space-between;
   }
 
   #help {
     bottom: 112px;
-    width: 94vw;
+    width: calc(var(--vw) * 94);
     justify-content: center;
     flex-wrap: wrap;
   }
@@ -1606,7 +1650,7 @@ body.serving #alert {
     top: auto;
     bottom: 0;
     width: auto;
-    height: 58vh;
+    height: calc(var(--vh) * 58);
     border-radius: 18px 18px 0 0;
     padding: 12px 14px;
     gap: 9px;
@@ -1638,7 +1682,7 @@ body.serving #alert {
 
   body.working #cap {
     left: 50%;
-    width: 94vw;
+    width: calc(var(--vw) * 94);
     bottom: auto;
     top: 76px;
     font-size: 13.5px;
@@ -1664,7 +1708,7 @@ body.serving #alert {
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 820px) and (min-height: 521px), (max-width: 479px) {
   #cap,
   #cap:not([hidden]) ~ #help {
     bottom: 112px;
@@ -1702,7 +1746,7 @@ body.serving #alert {
 }
 
 .bub::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 50%;
   bottom: -5px;

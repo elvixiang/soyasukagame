@@ -7,6 +7,7 @@ import { makeCharacter } from './character.js';
 import { makeCrew } from './crew.js';
 import { product, tray, paperBag } from './food.js';
 import { rng } from '../sim/sim.js';
+import { point, stacked } from '../ui/layout.js';
 
 const BUILD = { moi: buildMoi, bxc: buildBxc };
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
@@ -93,14 +94,16 @@ export class View {
         return Math.hypot(a[0] - b[0], a[1] - b[1]);
       };
     el.addEventListener('pointerdown', (e) => {
-      P.set(e.pointerId, [e.clientX, e.clientY]);
+      const p = point(e);
+      P.set(e.pointerId, p);
       el.setPointerCapture(e.pointerId);
-      d = P.size === 1 ? [e.clientX, e.clientY, this.orbit.yaw, this.orbit.pitch] : null;
+      d = P.size === 1 ? [...p, this.orbit.yaw, this.orbit.pitch] : null;
       if (P.size === 2) pinch = gap();
     });
     el.addEventListener('pointermove', (e) => {
       if (!P.has(e.pointerId)) return;
-      P.set(e.pointerId, [e.clientX, e.clientY]);
+      const [x, y] = point(e);
+      P.set(e.pointerId, [x, y]);
       if (P.size === 2) {
         const g = gap();
         zoom(pinch / g);
@@ -109,8 +112,8 @@ export class View {
       }
       if (!d) return;
       const h = this.map.cams[this.mode];
-      this.orbit.yaw = T.MathUtils.clamp(d[2] - (e.clientX - d[0]) * 0.004, h.yaw - 0.5, h.yaw + 0.5);
-      this.orbit.pitch = T.MathUtils.clamp(d[3] + (e.clientY - d[1]) * 0.003, ...lim().p);
+      this.orbit.yaw = T.MathUtils.clamp(d[2] - (x - d[0]) * 0.004, h.yaw - 0.5, h.yaw + 0.5);
+      this.orbit.pitch = T.MathUtils.clamp(d[3] + (y - d[1]) * 0.003, ...lim().p);
     });
     const up = (e) => {
       P.delete(e.pointerId);
@@ -515,7 +518,7 @@ export class View {
       greet = this.mode === 'greet',
       // Di layar awal, tokonya dipaskan ke bagian layar yang tidak tertutup panel
       w = this.sway ? (this.w - Math.abs(panel.x)) / (this.h - panel.y) : this.w / this.h,
-      pt = this.w <= 820,
+      pt = stacked(this.stage),
       till = this.focus === 'till' && !greet,
       q = till ? (bar ? M.focus.till : M.focus.tillFront) : bar && M.focus[this.focus],
       wide = w < 1.5 ? Math.min(greet ? 1.3 : 1.9, 1.5 / w) : 1,
